@@ -1,22 +1,16 @@
-# Custom Agents Guide — Build Your Own AI Workforce
+﻿**Custom Agents Guide â€” Build Your Own AI Workforce**
 **Author:** Onkar Jambhalkar | **Date:** January 1, 2027
 
----
-
-## What is a Custom Agent?
+**What is a Custom Agent?**
 
 A custom agent is a Pi workflow or extension you build yourself for your specific business needs.
 Unlike packages (built by others), custom agents know YOUR codebase, YOUR team rules, and YOUR business logic.
 
-Think of it as hiring a specialist employee who only does one thing — but perfectly, every time.
+Think of it as hiring a specialist employee who only does one thing â€” but perfectly, every time.
 
----
+**THE 4 AGENTS TO BUILD**
 
-# THE 4 AGENTS TO BUILD
-
----
-
-## Agent 1: Issue Triage Agent 🎯
+**Agent 1: Issue Triage Agent ðŸŽ¯**
 
 **What it does:**
 Reads new GitHub issues every hour. Categorizes them automatically. Assigns priority. Creates branches for critical bugs. Posts summary to Slack. Your team wakes up knowing exactly what needs to be done.
@@ -26,10 +20,10 @@ At scale, issues pile up fast. Manually reading and triaging 50 issues a day was
 
 **How it works:**
 ```
-GitHub Issues → Read → Categorize → Prioritize → Create Branch → Slack Notification
+GitHub Issues â†’ Read â†’ Categorize â†’ Prioritize â†’ Create Branch â†’ Slack Notification
 ```
 
-**Build it in Pi — paste this prompt:**
+**Build it in Pi â€” paste this prompt:**
 ```
 Build a Pi extension called "issue-triage" that:
 
@@ -56,13 +50,11 @@ Output the report in a clean table format.
 
 **Files it creates:**
 ```
-.pi/extensions/issue-triage.ts    ← the agent logic
-.pi/skills/issue-triage/SKILL.md  ← manual trigger
+.pi/extensions/issue-triage.ts    â† the agent logic
+.pi/skills/issue-triage/SKILL.md  â† manual trigger
 ```
 
----
-
-## Agent 2: Code Quality Agent 🔍
+**Agent 2: Code Quality Agent ðŸ”**
 
 **What it does:**
 Runs automatically on every pull request. Checks code quality, security, and performance. Posts findings as PR comments. Sets PR status to failed if critical issues are found. Your team gets feedback in minutes, not days.
@@ -72,10 +64,10 @@ Code reviews take hours. Junior developers miss security issues. Senior develope
 
 **How it works:**
 ```
-PR Opened → GitHub Webhook → Pi Agent → Run 3 Skills → Post Comments → Set Status
+PR Opened â†’ GitHub Webhook â†’ Pi Agent â†’ Run 3 Skills â†’ Post Comments â†’ Set Status
 ```
 
-**Build it in Pi — paste this prompt:**
+**Build it in Pi â€” paste this prompt:**
 ```
 Build a Pi extension called "code-quality-agent" that hooks into GitHub PRs:
 
@@ -101,9 +93,7 @@ Use GitHub MCP to post comments and set status.
 - Critical security issues block the PR from merging
 - Developers fix issues before human review
 
----
-
-## Agent 3: Incident Response Agent 🚨
+**Agent 3: Incident Response Agent ðŸš¨**
 
 **What it does:**
 When Sentry detects an error in production, this agent immediately: reads the error, finds the related code, creates an incident branch, and for known error patterns attempts an automatic fix. Your response time goes from hours to minutes.
@@ -113,10 +103,10 @@ At 1M users, production errors happen. Every minute of downtime = lost users + l
 
 **How it works:**
 ```
-Sentry Alert → Webhook → Pi Agent → Find Code → Create Branch → Attempt Fix → Notify Team
+Sentry Alert â†’ Webhook â†’ Pi Agent â†’ Find Code â†’ Create Branch â†’ Attempt Fix â†’ Notify Team
 ```
 
-**Build it in Pi — paste this prompt:**
+**Build it in Pi â€” paste this prompt:**
 ```
 Build a Pi extension called "incident-response" that:
 
@@ -125,45 +115,43 @@ Build a Pi extension called "incident-response" that:
 3. Uses filesystem MCP to find and read the related source file
 4. Creates an incident branch: incident/sentry-{error-id}-{date}
 5. Classifies the error type and attempts automatic fix for known patterns:
-   - "Cannot read property of undefined" → add null check
-   - "Unauthorized" → check auth middleware is applied to route
-   - "Connection refused" → add retry logic with backoff
-   - "Query timeout" → add query timeout and index suggestion
-   - Unknown errors → create detailed incident report for human
+   - "Cannot read property of undefined" â†’ add null check
+   - "Unauthorized" â†’ check auth middleware is applied to route
+   - "Connection refused" â†’ add retry logic with backoff
+   - "Query timeout" â†’ add query timeout and index suggestion
+   - Unknown errors â†’ create detailed incident report for human
 6. If auto-fix applied: create PR with fix, add Sentry error link in description
 7. Always posts to Slack #incidents: error summary, affected users count, branch created, auto-fix status
 8. Creates GitHub issue tagged "incident" with full details
 
-The agent should NEVER deploy automatically — only create the branch and PR.
+The agent should NEVER deploy automatically â€” only create the branch and PR.
 Human approval required for all production deploys.
 ```
 
 **Slack message example:**
 ```
-🚨 INCIDENT #1234
+ðŸš¨ INCIDENT #1234
 Error: Cannot read property 'id' of undefined
 File: src/api/users.js:142
 Affected users: ~2,400 (last 15 min)
 Branch: incident/sentry-1234-2027-01-01
-Auto-fix: ✅ Null check added — PR #89 ready for review
+Auto-fix: âœ… Null check added â€” PR #89 ready for review
 ```
 
----
-
-## Agent 4: Daily Standup Agent 📊
+**Agent 4: Daily Standup Agent ðŸ“Š**
 
 **What it does:**
-Every morning at 9am, reads all activity from the last 24 hours — commits, PRs, issues, Slack messages — and writes a structured standup summary per developer. Posts to #standup. No one has to write standup manually.
+Every morning at 9am, reads all activity from the last 24 hours â€” commits, PRs, issues, Slack messages â€” and writes a structured standup summary per developer. Posts to #standup. No one has to write standup manually.
 
 **Why you need it:**
 Standups waste 15 minutes per developer per day. At a 5-person team that's 75 minutes daily = 6+ hours per week of time that could be coding.
 
 **How it works:**
 ```
-9am Trigger → Read GitHub (commits, PRs, issues) → Read Slack → Generate Summary → Post to #standup
+9am Trigger â†’ Read GitHub (commits, PRs, issues) â†’ Read Slack â†’ Generate Summary â†’ Post to #standup
 ```
 
-**Build it in Pi — paste this prompt:**
+**Build it in Pi â€” paste this prompt:**
 ```
 Build a scheduled Pi task called "daily-standup" that runs at 9am every weekday:
 
@@ -172,10 +160,10 @@ Build a scheduled Pi task called "daily-standup" that runs at 9am every weekday:
    - Linear/Jira (via composio): tickets moved to Done or In Review
    
 2. Generate a standup entry per developer in this format:
-   **[Name] — [Date]**
-   ✅ Done: [list of completed work]
-   🔄 In Progress: [current PRs, open issues assigned]
-   🚧 Blockers: [any PR waiting review >24h, failing CI, unresolved comments]
+   **[Name] â€” [Date]**
+   âœ… Done: [list of completed work]
+   ðŸ”„ In Progress: [current PRs, open issues assigned]
+   ðŸš§ Blockers: [any PR waiting review >24h, failing CI, unresolved comments]
 
 3. Add a team summary:
    - Total commits: X
@@ -189,11 +177,9 @@ Build a scheduled Pi task called "daily-standup" that runs at 9am every weekday:
 Schedule with pi-schedule-prompt: "0 9 * * 1-5" (9am, Monday-Friday)
 ```
 
----
+**HOW TO BUILD AGENTS â€” Step by Step**
 
-# HOW TO BUILD AGENTS — Step by Step
-
-## Method 1: Ask Pi to Build It (Easiest)
+**Method 1: Ask Pi to Build It (Easiest)**
 
 1. Open Pi in your project folder
 2. Paste the build prompt from above
@@ -207,7 +193,7 @@ Use GitHub MCP for issues and composio-x-pi for Slack.
 Test it on my pi-roam repo."
 ```
 
-## Method 2: Build the Extension File Yourself
+**Method 2: Build the Extension File Yourself**
 
 Extension file structure:
 ```typescript
@@ -252,7 +238,7 @@ Install permanently:
 pi install .pi/extensions/my-agent.ts
 ```
 
-## Method 3: pi-extensible-workflows (For Pipelines)
+**Method 3: pi-extensible-workflows (For Pipelines)**
 
 For multi-step deterministic workflows where order matters:
 ```
@@ -263,55 +249,49 @@ Step 3 (Review Agent): run security-audit and performance-check skills
 Step 4 (PR Agent): create the pull request with full description"
 ```
 
----
+**AGENT COMMUNICATION PATTERNS**
 
-# AGENT COMMUNICATION PATTERNS
-
-## Pattern 1: Sequential (one after another)
+**Pattern 1: Sequential (one after another)**
 ```
-Agent 1 → Agent 2 → Agent 3
-Research → Build → Review
+Agent 1 â†’ Agent 2 â†’ Agent 3
+Research â†’ Build â†’ Review
 ```
 Use when: each step needs the previous step's output
 
-## Pattern 2: Parallel (at the same time)
+**Pattern 2: Parallel (at the same time)**
 ```
-Agent 1 ─┐
-Agent 2 ─┼→ Merge Results
-Agent 3 ─┘
+Agent 1 â”€â”
+Agent 2 â”€â”¼â†’ Merge Results
+Agent 3 â”€â”˜
 ```
 Use when: agents work on independent parts (frontend + backend + tests)
 
-## Pattern 3: Fan-out then Fan-in
+**Pattern 3: Fan-out then Fan-in**
 ```
-         ┌→ Security Agent ─┐
-Trigger ─┼→ Performance Agent ┼→ Report Agent → PR Comment
-         └→ Quality Agent ──┘
+         â”Œâ†’ Security Agent â”€â”
+Trigger â”€â”¼â†’ Performance Agent â”¼â†’ Report Agent â†’ PR Comment
+         â””â†’ Quality Agent â”€â”€â”˜
 ```
 Use for: comprehensive code review from multiple angles simultaneously
 
-## Pattern 4: Event-Driven
+**Pattern 4: Event-Driven**
 ```
-Sentry Alert → Incident Agent → [Fix Agent OR Notify Agent]
-GitHub PR → Quality Agent → [Pass OR Block]
-9am Timer → Standup Agent → Slack
+Sentry Alert â†’ Incident Agent â†’ [Fix Agent OR Notify Agent]
+GitHub PR â†’ Quality Agent â†’ [Pass OR Block]
+9am Timer â†’ Standup Agent â†’ Slack
 ```
 Use for: automated responses to external events
 
----
+**AGENT SAFETY RULES**
 
-# AGENT SAFETY RULES
+1. **Never auto-deploy** â€” agents can create PRs, never merge or deploy
+2. **Always log** â€” every agent action logged to a file for audit
+3. **Fail safe** â€” if agent fails, it notifies humans, never silently fails
+4. **Read before write** â€” agents read and analyze before making any changes
+5. **One task per agent** â€” agents that do too many things are hard to debug
+6. **Human checkpoint** â€” any action affecting production needs human approval
 
-1. **Never auto-deploy** — agents can create PRs, never merge or deploy
-2. **Always log** — every agent action logged to a file for audit
-3. **Fail safe** — if agent fails, it notifies humans, never silently fails
-4. **Read before write** — agents read and analyze before making any changes
-5. **One task per agent** — agents that do too many things are hard to debug
-6. **Human checkpoint** — any action affecting production needs human approval
-
----
-
-# QUICK REFERENCE
+**QUICK REFERENCE**
 
 | Agent | Trigger | Output | Build Time |
 |---|---|---|---|

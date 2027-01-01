@@ -1,30 +1,24 @@
-# Pi Complete Arsenal — Full Reference Guide
+﻿**Pi Complete Arsenal â€” Full Reference Guide**
 **Author:** Onkar Jambhalkar | **Date:** January 1, 2027  
 **Purpose:** Every tool, package, and skill explained with real examples
 
----
-
-## How to Read This Doc
+**How to Read This Doc**
 
 Each section answers 4 questions:
-- **What** — what does it actually do
-- **Why** — why would you use this
-- **When** — real situations where this helps
-- **How** — exact commands to use it
+- **What** â€” what does it actually do
+- **Why** â€” why would you use this
+- **When** â€” real situations where this helps
+- **How** â€” exact commands to use it
 
----
-
-# PART 1: MCP SERVERS (65 Tools)
+**PART 1: MCP SERVERS (65 Tools)**
 
 MCP = Model Context Protocol. These connect Pi to external services. Pi can now use these tools automatically during any task.
 
----
-
-## 📁 Filesystem MCP (18 tools)
+**ðŸ“ Filesystem MCP (18 tools)**
 
 **What:** Gives Pi direct access to read, write, search, and manage files in your project folder.
 
-**Why:** Without this, Pi can only edit files by writing code in the terminal. With this, Pi works like a file manager — it can look inside any file, search across the whole project, and make changes directly.
+**Why:** Without this, Pi can only edit files by writing code in the terminal. With this, Pi works like a file manager â€” it can look inside any file, search across the whole project, and make changes directly.
 
 **When to use:**
 - "Find all files where I used the old API"
@@ -34,14 +28,14 @@ MCP = Model Context Protocol. These connect Pi to external services. Pi can now 
 
 **Key tools it gives Pi:**
 ```
-read_file          → reads any file
-write_file         → creates or overwrites a file
-edit_file          → edits part of a file
-search_files       → search content across all files
-directory_tree     → see full project structure
-delete_file        → delete a file (cc-safety-net will guard this)
-copy_file          → duplicate a file
-move_file          → rename or move a file
+read_file          â†’ reads any file
+write_file         â†’ creates or overwrites a file
+edit_file          â†’ edits part of a file
+search_files       â†’ search content across all files
+directory_tree     â†’ see full project structure
+delete_file        â†’ delete a file (cc-safety-net will guard this)
+copy_file          â†’ duplicate a file
+move_file          â†’ rename or move a file
 ```
 
 **Real example:**
@@ -50,9 +44,7 @@ move_file          → rename or move a file
 function and replace it with the new fetchUser() function"
 ```
 
----
-
-## 🐙 GitHub MCP (47 tools)
+**ðŸ™ GitHub MCP (47 tools)**
 
 **What:** Connects Pi directly to your GitHub account. Pi can read and manage your repos, issues, pull requests, branches, and code reviews.
 
@@ -67,15 +59,15 @@ function and replace it with the new fetchUser() function"
 
 **Key tools it gives Pi (selected):**
 ```
-list_repos              → see all your repos
-get_issue               → read a specific issue
-create_issue            → make a new issue
-list_pull_requests      → see open PRs
-create_pull_request     → open a PR
-get_file_contents       → read a file from any repo
-push_files              → push files to a repo
-create_branch           → make a new branch
-search_code             → search code across GitHub
+list_repos              â†’ see all your repos
+get_issue               â†’ read a specific issue
+create_issue            â†’ make a new issue
+list_pull_requests      â†’ see open PRs
+create_pull_request     â†’ open a PR
+get_file_contents       â†’ read a file from any repo
+push_files              â†’ push files to a repo
+create_branch           â†’ make a new branch
+search_code             â†’ search code across GitHub
 ```
 
 **Real example:**
@@ -84,13 +76,9 @@ search_code             → search code across GitHub
 fix it, and create a pull request"
 ```
 
----
+**PART 2: PACKAGES (18 installed)**
 
-# PART 2: PACKAGES (18 installed)
-
----
-
-## 1. cc-safety-net 🛡️
+**1. cc-safety-net ðŸ›¡ï¸**
 
 **What:** A safety guard that blocks Pi from accidentally running dangerous commands or reading your secret files.
 
@@ -109,9 +97,7 @@ fix it, and create a pull request"
 npx -y cc-safety-net@latest doctor
 ```
 
----
-
-## 2. pi-web-access 🌐
+**2. pi-web-access ðŸŒ**
 
 **What:** Gives Pi the ability to search the web, open URLs, clone GitHub repos, read PDFs, and even process YouTube videos.
 
@@ -129,13 +115,11 @@ npx -y cc-safety-net@latest doctor
 "Fetch https://api.example.com/docs and explain the authentication"
 ```
 
----
-
-## 3. pi-subagents 🤖🤖
+**3. pi-subagents ðŸ¤–ðŸ¤–**
 
 **What:** Lets Pi spawn multiple smaller agents that work on different parts of a task at the same time, in parallel.
 
-**Why:** Big tasks take a long time when one agent does everything sequentially. With subagents, one agent can write the frontend while another writes the backend, and a third reviews the code — all at the same time.
+**Why:** Big tasks take a long time when one agent does everything sequentially. With subagents, one agent can write the frontend while another writes the backend, and a third reviews the code â€” all at the same time.
 
 **When to use:**
 - Building a full-stack feature (frontend + backend + tests in parallel)
@@ -145,17 +129,15 @@ npx -y cc-safety-net@latest doctor
 
 **How to use:**
 ```
-"Use subagents to build this feature — one agent for the React component, 
+"Use subagents to build this feature â€” one agent for the React component, 
 one for the API endpoint, and one to write the tests"
 ```
 
----
-
-## 4. billion-context 🧠
+**4. billion-context ðŸ§ **
 
 **What:** Compresses your conversation history so Pi can work on very long tasks without forgetting earlier context. Claims 5x fewer tokens used.
 
-**Why:** Pi has a context limit — after long conversations, it starts forgetting what happened at the beginning. This package compresses the history intelligently so you can work for hours without losing context.
+**Why:** Pi has a context limit â€” after long conversations, it starts forgetting what happened at the beginning. This package compresses the history intelligently so you can work for hours without losing context.
 
 **When to use:**
 - Long refactoring sessions
@@ -165,13 +147,11 @@ one for the API endpoint, and one to write the tests"
 
 **How to use:** It works automatically in the background. No command needed.
 
----
-
-## 5. pi-lens 🔍
+**5. pi-lens ðŸ”**
 
 **What:** Runs LSP (Language Server Protocol) diagnostics and linters in real-time as Pi edits your code. Pi sees errors and warnings as it writes.
 
-**Why:** Normally Pi writes code, and you have to run the linter yourself to find errors. With pi-lens, Pi sees the same errors your editor shows — TypeScript errors, ESLint warnings, type mismatches — while it's still writing.
+**Why:** Normally Pi writes code, and you have to run the linter yourself to find errors. With pi-lens, Pi sees the same errors your editor shows â€” TypeScript errors, ESLint warnings, type mismatches â€” while it's still writing.
 
 **When to use:**
 - TypeScript projects where type errors matter
@@ -180,9 +160,7 @@ one for the API endpoint, and one to write the tests"
 
 **How to use:** Works automatically when Pi edits files. Language servers start on their own.
 
----
-
-## 6. context-mode 📦
+**6. context-mode ðŸ“¦**
 
 **What:** Runs code in a sandboxed environment and uses smart search (FTS5) to keep large logs and command outputs out of Pi's context window.
 
@@ -196,12 +174,10 @@ one for the API endpoint, and one to write the tests"
 
 **How to use:**
 ```
-/skill:ctx-stats    → see how much context is being used
+/skill:ctx-stats    â†’ see how much context is being used
 ```
 
----
-
-## 7. openwiki 📖
+**7. openwiki ðŸ“–**
 
 **What:** Automatically generates and maintains living documentation for your entire codebase. Uses a DeepAgents documentation agent.
 
@@ -218,11 +194,9 @@ one for the API endpoint, and one to write the tests"
 "Generate an OpenWiki for this project"
 ```
 
----
+**8. modern-web-guidance ðŸŒ**
 
-## 8. modern-web-guidance 🌍
-
-**What:** Automatically keeps Pi up to date on the latest web development best practices — HTML, CSS, JavaScript, performance, accessibility, and security standards.
+**What:** Automatically keeps Pi up to date on the latest web development best practices â€” HTML, CSS, JavaScript, performance, accessibility, and security standards.
 
 **Why:** Web standards change fast. Pi's training has a cutoff date. This package adds current guidance so Pi doesn't recommend outdated patterns.
 
@@ -234,11 +208,9 @@ one for the API endpoint, and one to write the tests"
 
 **How to use:** Works automatically. Just build web projects normally.
 
----
+**9. composio-x-pi ðŸ”—**
 
-## 9. composio-x-pi 🔗
-
-**What:** Connects Pi to 2,000+ external apps and services — Slack, GitHub, Notion, Gmail, Linear, Jira, Trello, Google Sheets, and more.
+**What:** Connects Pi to 2,000+ external apps and services â€” Slack, GitHub, Notion, Gmail, Linear, Jira, Trello, Google Sheets, and more.
 
 **Why:** Pi can now take actions across your entire tool stack. Read a Jira ticket and push the fix. Send a Slack message when a build succeeds. Update a Notion page with test results.
 
@@ -250,15 +222,13 @@ one for the API endpoint, and one to write the tests"
 
 **How to use:**
 ```
-/composio-init    → first time setup (needs API key from composio.dev)
+/composio-init    â†’ first time setup (needs API key from composio.dev)
 ```
 Then just describe what you want Pi to do across apps.
 
----
+**10. pi-sleep-agent ðŸ’¤**
 
-## 10. pi-sleep-agent 💤
-
-**What:** Gives Pi a memory system — it learns from each session and remembers important decisions, preferences, and patterns across sessions.
+**What:** Gives Pi a memory system â€” it learns from each session and remembers important decisions, preferences, and patterns across sessions.
 
 **Why:** Every time you start Pi, it has no memory of previous sessions. pi-sleep-agent runs a "sleep and dream cycle" where Pi reviews what happened and saves important memories. You approve each memory before it's saved.
 
@@ -270,11 +240,9 @@ Then just describe what you want Pi to do across apps.
 
 **How to use:** Works automatically at the end of sessions. You review and approve memories.
 
----
+**11. pi-extensible-workflows ðŸ”„**
 
-## 11. pi-extensible-workflows 🔄
-
-**What:** Lets you build deterministic multi-agent workflows — scripted pipelines where agents hand off work to each other in a defined order.
+**What:** Lets you build deterministic multi-agent workflows â€” scripted pipelines where agents hand off work to each other in a defined order.
 
 **Why:** pi-subagents is flexible but unpredictable. pi-extensible-workflows lets you design exact pipelines: "agent 1 always does research, hands off to agent 2 for coding, which hands off to agent 3 for review." Every time.
 
@@ -290,9 +258,7 @@ Then just describe what you want Pi to do across apps.
 agent 3 reviews it, agent 4 writes tests"
 ```
 
----
-
-## 12. @juicesharp/rpiv-ask-user-question ❓
+**12. @juicesharp/rpiv-ask-user-question â“**
 
 **What:** Instead of Pi guessing what you want, it asks you structured multiple-choice questions at key decision points.
 
@@ -306,13 +272,11 @@ agent 3 reviews it, agent 4 writes tests"
 
 **How to use:** Works automatically when Pi encounters a decision point.
 
----
-
-## 13. pi-deltabox 📦
+**13. pi-deltabox ðŸ“¦**
 
 **What:** Creates sandboxed agent sessions where Pi's changes are tracked as a diff. You can review, commit, or abort all changes at once.
 
-**Why:** Pi can make many file changes during a task. Without tracking, it's hard to review everything. pi-deltabox groups all changes into one reviewable diff — like a mini git staging area.
+**Why:** Pi can make many file changes during a task. Without tracking, it's hard to review everything. pi-deltabox groups all changes into one reviewable diff â€” like a mini git staging area.
 
 **When to use:**
 - Risky refactoring where you might want to undo everything
@@ -322,14 +286,12 @@ agent 3 reviews it, agent 4 writes tests"
 
 **How to use:**
 ```
-"Use deltabox for this refactoring — I want to review all changes before committing"
+"Use deltabox for this refactoring â€” I want to review all changes before committing"
 ```
 
----
+**14. pi-schedule-prompt â°**
 
-## 14. pi-schedule-prompt ⏰
-
-**What:** Schedules Pi to run prompts automatically on a timer — like a cron job for Pi tasks.
+**What:** Schedules Pi to run prompts automatically on a timer â€” like a cron job for Pi tasks.
 
 **Why:** Some tasks should run regularly without you having to remember: check for security vulnerabilities every week, generate a daily summary, run tests every morning.
 
@@ -346,13 +308,11 @@ agent 3 reviews it, agent 4 writes tests"
 and create a priority list"
 ```
 
----
-
-## 15. pi-background-tasks 🏃
+**15. pi-background-tasks ðŸƒ**
 
 **What:** Runs long shell tasks in the background while Pi continues with other work. Also supports read-only delegated agents.
 
-**Why:** Some operations take a long time — building Docker images, running full test suites, database migrations. Instead of Pi waiting, it starts the task in the background and continues with other work.
+**Why:** Some operations take a long time â€” building Docker images, running full test suites, database migrations. Instead of Pi waiting, it starts the task in the background and continues with other work.
 
 **When to use:**
 - Long-running builds
@@ -366,9 +326,7 @@ and create a priority list"
 work on the next feature"
 ```
 
----
-
-## 16. pi-claude-bridge 🌉
+**16. pi-claude-bridge ðŸŒ‰**
 
 **What:** Uses Claude Code (Anthropic's AI) as a model provider inside Pi, via the Agent SDK.
 
@@ -381,9 +339,7 @@ work on the next feature"
 
 **How to use:** Configure which tasks route to Claude via the bridge settings.
 
----
-
-## 17. @tintinweb/pi-subagents 🤖
+**17. @tintinweb/pi-subagents ðŸ¤–**
 
 **What:** Alternative subagents implementation with parallel execution, a live widget to see agents working, and mid-run steering.
 
@@ -396,11 +352,9 @@ work on the next feature"
 
 **How to use:** Works like pi-subagents. The visual widget appears automatically.
 
----
+**18. pi-context-view ðŸ”­**
 
-## 18. pi-context-view 🔭
-
-**What:** Shows you exactly what's in Pi's context — how much space is used, what's hidden, what the base prompt looks like, what extensions are injected.
+**What:** Shows you exactly what's in Pi's context â€” how much space is used, what's hidden, what the base prompt looks like, what extensions are injected.
 
 **Why:** Pi's context is like working memory. When it gets full, Pi starts forgetting. This package lets you see exactly what Pi is "thinking about" and what's taking up space.
 
@@ -412,14 +366,12 @@ work on the next feature"
 
 **How to use:**
 ```
-/context-view    → see full context breakdown
+/context-view    â†’ see full context breakdown
 ```
 
----
+**PART 3: CUSTOM SKILL**
 
-# PART 3: CUSTOM SKILL
-
-## code-review Skill 📋
+**code-review Skill ðŸ“‹**
 
 **What:** A specialized review mode that checks code for bugs, security issues, and performance problems with a score out of 10.
 
@@ -431,11 +383,9 @@ work on the next feature"
 Then paste or reference the code to review
 ```
 
----
+**PART 4: WHAT PROS DO WITH ALL THIS**
 
-# PART 4: WHAT PROS DO WITH ALL THIS
-
-## Real Workflow Example 1: Building a Feature
+**Real Workflow Example 1: Building a Feature**
 
 ```
 1. Pi reads the GitHub issue (GitHub MCP)
@@ -449,7 +399,7 @@ Then paste or reference the code to review
 9. pi-deltabox shows all changes for final review
 ```
 
-## Real Workflow Example 2: Legacy Codebase Rescue
+**Real Workflow Example 2: Legacy Codebase Rescue**
 
 ```
 1. openwiki generates documentation for the whole codebase
@@ -461,7 +411,7 @@ Then paste or reference the code to review
 7. pi-context-view monitors context health
 ```
 
-## Real Workflow Example 3: Daily Developer Routine
+**Real Workflow Example 3: Daily Developer Routine**
 
 ```
 Morning (automatic via pi-schedule-prompt):
@@ -479,11 +429,9 @@ End of day:
 - Pi creates PR and notifies team via composio-x-pi (Slack)
 ```
 
----
+**PART 5: QUICK REFERENCE**
 
-# PART 5: QUICK REFERENCE
-
-## When Something Goes Wrong
+**When Something Goes Wrong**
 
 | Problem | Tool to use |
 |---|---|
@@ -494,22 +442,20 @@ End of day:
 | Pi made wrong assumptions | @juicesharp/rpiv-ask-user-question |
 | Need to run long task | pi-background-tasks |
 
-## Power Commands
+**Power Commands**
 
 ```bash
-pi list                    → see all 18 packages
-pi mcp list                → see 65 connected tools
-/context-view              → see what Pi is thinking
-/skill:code-review         → run structured code review
-/compact                   → compress long sessions
-/fork                      → try alternative without losing main path
-/tree                      → branch inside a session
-/export                    → save session as HTML or JSONL
-pi -c                      → continue last session
-pi -e npm:package-name     → try a package without installing
+pi list                    â†’ see all 18 packages
+pi mcp list                â†’ see 65 connected tools
+/context-view              â†’ see what Pi is thinking
+/skill:code-review         â†’ run structured code review
+/compact                   â†’ compress long sessions
+/fork                      â†’ try alternative without losing main path
+/tree                      â†’ branch inside a session
+/export                    â†’ save session as HTML or JSONL
+pi -c                      â†’ continue last session
+pi -e npm:package-name     â†’ try a package without installing
 ```
-
----
 
 *This doc covers everything installed as of January 1, 2027.*  
 *Update it as you add new packages and discover new workflows.*

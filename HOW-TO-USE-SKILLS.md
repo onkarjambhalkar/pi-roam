@@ -1,9 +1,7 @@
-# How to Use Pi Skills — Complete Guide
+﻿**How to Use Pi Skills â€” Complete Guide**
 **Author:** Onkar Jambhalkar | **Date:** January 1, 2027
 
----
-
-## What is a Skill?
+**What is a Skill?**
 
 A skill is a specialized instruction set stored as a Markdown file.
 When you call a skill, Pi reads the full instructions and follows them exactly for that task.
@@ -11,13 +9,9 @@ When you call a skill, Pi reads the full instructions and follows them exactly f
 Think of it as a specialist consultant you can call anytime.
 You have 5 custom skills + access to all installed package skills.
 
----
+**YOUR 5 CUSTOM SKILLS**
 
-# YOUR 5 CUSTOM SKILLS
-
----
-
-## /skill:pr-checklist
+**/skill:pr-checklist**
 
 **When to use:** Before opening EVERY pull request. No exceptions.
 
@@ -38,14 +32,14 @@ Then describe what changed: "I added the user profile edit feature"
 ```
 PR CHECKLIST RESULTS
 ====================
-PASS ✅ Code Quality (6/6)
-FAIL ❌ Testing (4/6)
+PASS âœ… Code Quality (6/6)
+FAIL âŒ Testing (4/6)
   - CRITICAL: No test for updateUserProfile() function
   - HIGH: Edge case missing: what if email already exists?
-PASS ✅ Security (4/4)
-PASS ✅ Git (3/3)
+PASS âœ… Security (4/4)
+PASS âœ… Git (3/3)
 
-OVERALL: FAIL — Fix 1 critical issue before opening PR
+OVERALL: FAIL â€” Fix 1 critical issue before opening PR
 ```
 
 **Real workflow:**
@@ -54,12 +48,10 @@ OVERALL: FAIL — Fix 1 critical issue before opening PR
 2. /skill:pr-checklist
 3. Fix all CRITICAL and HIGH issues Pi finds
 4. /skill:pr-checklist again
-5. PASS → open the PR
+5. PASS â†’ open the PR
 ```
 
----
-
-## /skill:architecture-review
+**/skill:architecture-review**
 
 **When to use:** BEFORE writing any code for a new feature or project. Always before building.
 
@@ -82,19 +74,19 @@ and up to 500 students answer simultaneously. Results show live."
 ```
 ARCHITECTURE REVIEW
 ===================
-Scalability: 6/10 ⚠️
+Scalability: 6/10 âš ï¸
   - Redis required for real-time updates (WebSocket state)
   - Current schema will hit N+1 query problem at 100+ students
   
-Security: 9/10 ✅
+Security: 9/10 âœ…
   - Room code should be rate-limited to prevent brute force
 
-Database: 7/10 ⚠️
+Database: 7/10 âš ï¸
   - Missing index on quiz_attempts.student_id
   - Consider partitioning quiz_results by quiz_id for large quizzes
 
 RECOMMENDATIONS:
-1. Use WebSockets (Socket.io) for real-time — not polling
+1. Use WebSockets (Socket.io) for real-time â€” not polling
 2. Store active quiz state in Redis, not PostgreSQL
 3. Add index: CREATE INDEX ON quiz_attempts(quiz_id, student_id)
 ```
@@ -102,14 +94,12 @@ RECOMMENDATIONS:
 **Real workflow:**
 ```
 1. Have a feature idea
-2. /skill:architecture-review — describe the idea
+2. /skill:architecture-review â€” describe the idea
 3. Fix all RED and YELLOW issues in the design
 4. Only then start coding
 ```
 
----
-
-## /skill:security-audit
+**/skill:security-audit**
 
 **When to use:** Before every production deployment. After any authentication changes. After adding any feature that handles user data or payments.
 
@@ -139,35 +129,33 @@ Check only src/routes/auth.ts and src/middleware/
 SECURITY AUDIT RESULTS
 ======================
 CRITICAL (fix now, block deploy):
-❌ src/routes/users.js:142
+âŒ src/routes/users.js:142
    SQL Injection: raw user input in query
    Current: db.query("SELECT * FROM users WHERE id=" + userId)
    Fix:     db.query("SELECT * FROM users WHERE id=$1", [userId])
 
 HIGH (fix before go-live):
-⚠️ src/api/auth.js:67
+âš ï¸ src/api/auth.js:67
    No rate limiting on /login endpoint
    Fix: add rate limiter: 5 attempts per IP per minute
 
 MEDIUM (fix in next sprint):
-ℹ️ Missing security headers (HSTS, CSP)
+â„¹ï¸ Missing security headers (HSTS, CSP)
    Fix: add helmet middleware
 
-PASS ✅ No hardcoded secrets found
-PASS ✅ All passwords using bcrypt
+PASS âœ… No hardcoded secrets found
+PASS âœ… All passwords using bcrypt
 ```
 
 **Real workflow:**
 ```
 1. Before every deploy: /skill:security-audit
-2. Fix all CRITICAL issues — never deploy with these
-3. Fix all HIGH issues — never go live with these
+2. Fix all CRITICAL issues â€” never deploy with these
+3. Fix all HIGH issues â€” never go live with these
 4. Schedule MEDIUM fixes in next sprint
 ```
 
----
-
-## /skill:performance-check
+**/skill:performance-check**
 
 **When to use:** After building any feature that reads/writes data. Before launching to more than 100 users. When the app feels slow.
 
@@ -197,21 +185,21 @@ Focus on the database queries in src/services/
 PERFORMANCE CHECK RESULTS
 =========================
 HIGH (breaks at 10K users):
-❌ src/services/posts.js:34
+âŒ src/services/posts.js:34
    N+1 Query Problem
    Current: fetching posts, then querying author for each post
    This runs 1 + N queries for N posts
    Fix: JOIN users table in the original query
-   Expected improvement: 50ms → 2ms at 100 posts
+   Expected improvement: 50ms â†’ 2ms at 100 posts
 
 MEDIUM (breaks at 100K users):
-⚠️ src/routes/api/products.js:89
-   Missing pagination — returns ALL products
+âš ï¸ src/routes/api/products.js:89
+   Missing pagination â€” returns ALL products
    At 10K products: 5MB payload per request
    Fix: add LIMIT/OFFSET, return max 20 items per page
 
 LOW (breaks at 1M users):
-ℹ️ Consider caching /api/categories (changes rarely)
+â„¹ï¸ Consider caching /api/categories (changes rarely)
    Add Redis cache with 1 hour TTL
    Estimated savings: 200 DB queries/minute
 ```
@@ -225,9 +213,7 @@ LOW (breaks at 1M users):
 5. Schedule LOW optimizations as app grows
 ```
 
----
-
-## /skill:deployment-checklist
+**/skill:deployment-checklist**
 
 **When to use:** Before EVERY production deployment. Every single time. No exceptions.
 
@@ -252,24 +238,24 @@ Pi will walk through every item and verify what it can automatically
 ```
 DEPLOYMENT CHECKLIST
 ====================
-CODE READINESS: ✅ PASS
-  ✅ All 47 tests passing
-  ✅ No lint errors
-  ✅ Security audit: PASS
-  ✅ Performance check: PASS
-  ✅ PR reviewed and approved
-  ❌ console.log found in src/routes/auth.js:156 — REMOVE FIRST
+CODE READINESS: âœ… PASS
+  âœ… All 47 tests passing
+  âœ… No lint errors
+  âœ… Security audit: PASS
+  âœ… Performance check: PASS
+  âœ… PR reviewed and approved
+  âŒ console.log found in src/routes/auth.js:156 â€” REMOVE FIRST
 
-ENVIRONMENT: ⚠️ WARNING
-  ✅ All existing env vars present in production
-  ❌ New env var REDIS_URL not set in Railway — ADD BEFORE DEPLOY
+ENVIRONMENT: âš ï¸ WARNING
+  âœ… All existing env vars present in production
+  âŒ New env var REDIS_URL not set in Railway â€” ADD BEFORE DEPLOY
 
-INFRASTRUCTURE: ✅ PASS
-  ✅ Health check endpoint: 200 OK
-  ✅ SSL valid for 89 more days
-  ✅ Sentry connected
+INFRASTRUCTURE: âœ… PASS
+  âœ… Health check endpoint: 200 OK
+  âœ… SSL valid for 89 more days
+  âœ… Sentry connected
 
-RESULT: ❌ NOT READY TO DEPLOY
+RESULT: âŒ NOT READY TO DEPLOY
 Fix 2 issues above, then run checklist again.
 ```
 
@@ -278,40 +264,38 @@ Fix 2 issues above, then run checklist again.
 1. Ready to deploy
 2. /skill:deployment-checklist
 3. Fix everything it flags
-4. Run again until: READY TO DEPLOY ✅
+4. Run again until: READY TO DEPLOY âœ…
 5. Deploy with confidence
 ```
 
----
-
-# INSTALLED PACKAGE SKILLS
+**INSTALLED PACKAGE SKILLS**
 
 These come from installed packages. Use them the same way.
 
-## /skill:ctx-stats (from context-mode)
+**/skill:ctx-stats (from context-mode)**
 **When:** Session feels slow or Pi seems to be forgetting things
-**Use:** `/skill:ctx-stats` — shows what's filling Pi's memory, what to compress
+**Use:** `/skill:ctx-stats` â€” shows what's filling Pi's memory, what to compress
 
-## /skill:issue-triage (after building Agent 1)
+**/skill:issue-triage (after building Agent 1)**
 **When:** Large backlog of GitHub issues
-**Use:** `/skill:issue-triage` — Pi reads all issues, categorizes, prioritizes
+**Use:** `/skill:issue-triage` â€” Pi reads all issues, categorizes, prioritizes
 
-## /skill:release-it (from agent-rules-books)
+**/skill:release-it (from agent-rules-books)**
 **When:** Building features that need to be reliable at scale
-**Use:** `/skill:release-it` — Pi thinks with Release It! book principles:
+**Use:** `/skill:release-it` â€” Pi thinks with Release It! book principles:
 - timeouts on every external call
 - retries with exponential backoff
 - circuit breakers for failing services
 - bulkheads to isolate failures
 
-## /skill:clean-architecture (from agent-rules-books)
+**/skill:clean-architecture (from agent-rules-books)**
 **When:** Designing a new service or module
-**Use:** `/skill:clean-architecture` — Pi structures code with clean architecture:
+**Use:** `/skill:clean-architecture` â€” Pi structures code with clean architecture:
 - UI layer knows nothing about business logic
 - Business logic knows nothing about database
 - Everything is testable and replaceable
 
-## /skill:designing-data-intensive-applications (from agent-rules-books)
+**/skill:designing-data-intensive-applications (from agent-rules-books)**
 **When:** Designing database schema or data pipeline for scale
 **Use:** Pi thinks with DDIA principles:
 - right data model for the use case
@@ -319,9 +303,7 @@ These come from installed packages. Use them the same way.
 - transaction isolation levels
 - schema evolution without downtime
 
----
-
-# HOW TO CREATE YOUR OWN SKILL
+**HOW TO CREATE YOUR OWN SKILL**
 
 1. Create the folder:
 ```powershell
@@ -351,40 +333,36 @@ Be specific. Pi follows these instructions exactly.
 /reload
 ```
 
----
+**SKILL COMBINATIONS (Power Moves)**
 
-# SKILL COMBINATIONS (Power Moves)
-
-## Before starting any new feature:
+**Before starting any new feature:**
 ```
-/skill:architecture-review → design it right
+/skill:architecture-review â†’ design it right
 Then build it
-/skill:pr-checklist → before the PR
-/skill:security-audit → before merge
+/skill:pr-checklist â†’ before the PR
+/skill:security-audit â†’ before merge
 ```
 
-## Before any production deploy:
+**Before any production deploy:**
 ```
-/skill:security-audit → no vulnerabilities
-/skill:performance-check → no bottlenecks
-/skill:deployment-checklist → everything verified
-```
-
-## Weekly code health check:
-```
-/skill:security-audit → check whole codebase
-/skill:performance-check → find new bottlenecks
+/skill:security-audit â†’ no vulnerabilities
+/skill:performance-check â†’ no bottlenecks
+/skill:deployment-checklist â†’ everything verified
 ```
 
-## New developer onboarding:
+**Weekly code health check:**
+```
+/skill:security-audit â†’ check whole codebase
+/skill:performance-check â†’ find new bottlenecks
+```
+
+**New developer onboarding:**
 ```
 Ask Pi: "Using the architecture-review skill, explain how this codebase is structured
 and what the main design decisions were"
 ```
 
----
-
-# QUICK REFERENCE CARD
+**QUICK REFERENCE CARD**
 
 ```
 BEFORE BUILDING:   /skill:architecture-review

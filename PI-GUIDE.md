@@ -1,15 +1,15 @@
-# Pi guide
+﻿**Pi guide**
 
 Saved from the Claude chat "Pi setup on Windows", 2026-12-31.
 
-## Where things stand
+**Where things stand**
 
 - Pi 1.12.0 is installed in `C:\Users\onkar\.pi\agent\bin`.
 - Node and Git are installed.
 - `pi` opens in PowerShell. It did not open in the other terminal.
 - When last checked, no AI model was logged in. Next step: `/login`.
 
-## 1. Start Pi
+**1. Start Pi**
 
 ```powershell
 cd $HOME\Desktop\pi-practice
@@ -21,7 +21,7 @@ pi
 
 Pi does not ask before each command or file edit. Practise in this folder, not in `anirey-pulse`.
 
-## 2. If `pi` is not recognized
+**2. If `pi` is not recognized**
 
 Quick fix for the current PowerShell window:
 
@@ -42,7 +42,7 @@ Or run Pi by its full path:
 
 If you see "running scripts is disabled on this system", use `pi.cmd` instead of `pi`.
 
-## 3. Log in
+**3. Log in**
 
 1. Type `/login` inside Pi.
 2. Choose a subscription (such as ChatGPT or GitHub Copilot) or an API key (such as Anthropic, OpenAI, Gemini or OpenRouter).
@@ -50,7 +50,7 @@ If you see "running scripts is disabled on this system", use `pi.cmd` instead of
 
 Never paste an API key into a chat message.
 
-## 4. First task
+**4. First task**
 
 Type these one at a time:
 
@@ -60,7 +60,7 @@ Type these one at a time:
 
 Open `index.html` in the browser to see the result.
 
-## 5. Controls
+**5. Controls**
 
 | Use | What it does |
 |---|---|
@@ -73,18 +73,18 @@ Open `index.html` in the browser to see the result.
 | `/compact` | Shorten a long chat |
 | `pi -c` (in PowerShell) | Continue the last chat |
 
-## 6. Work like a pro
+**6. Work like a pro**
 
 1. Add an `AGENTS.md` file with your rules to each project. Pi reads it automatically.
 2. Ask for a plan first: "Make a plan, don't edit yet."
 3. Give small tasks. Check `git diff` and commit after each good result.
 4. Install only skills and extensions you trust. They can run code on the laptop.
 
-## Pi Roam (later)
+**Pi Roam (later)**
 
 Pi Roam is a separate app where people and agents work together in the browser. It is an early alpha with no sandbox, so agents get full access to the machine. The Windows build is experimental, and no official Windows install command was found. Learn Pi first.
 
-## Links
+**Links**
 
 - Quickstart: https://docs.earendil.com/pi/latest/quickstart
 - Usage: https://docs.earendil.com/pi/latest/usage

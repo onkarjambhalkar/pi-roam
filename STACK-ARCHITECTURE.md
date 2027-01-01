@@ -1,79 +1,73 @@
-# Stack Architecture — 1 Million User Scale
+﻿**Stack Architecture â€” 1 Million User Scale**
 **Author:** Onkar Jambhalkar | **Date:** January 1, 2027
 
----
-
-## The Goal
+**The Goal**
 
 Build a product that can grow from 0 to 1,000,000 users without rewriting the architecture.
 Most startups rewrite at 10K users because they chose the wrong foundation.
 This doc gives you the right foundation from day 1.
 
----
-
-# THE FULL STACK
+**THE FULL STACK**
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                         USER                                     │
-│                    (browser / mobile)                            │
-└────────────────────────────┬────────────────────────────────────┘
-                             │
-                             ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    CLOUDFLARE (CDN + DDoS)                       │
-│  • Serves static files from edge (150+ locations worldwide)      │
-│  • Blocks DDoS attacks automatically                             │
-│  • SSL termination                                               │
-│  • Rate limiting at the edge                                     │
-└────────────────────────────┬────────────────────────────────────┘
-                             │
-              ┌──────────────┴──────────────┐
-              ▼                             ▼
-┌─────────────────────┐       ┌─────────────────────────┐
-│   FRONTEND          │       │   BACKEND API            │
-│   Next.js 15        │       │   Node.js + Fastify      │
-│   (Vercel)          │       │   (Railway)              │
-│                     │       │                          │
-│  • SSR for SEO      │       │  • REST or GraphQL       │
-│  • Static pages     │       │  • JWT authentication    │
-│  • Image optim.     │       │  • Request validation    │
-│  • Edge functions   │       │  • Rate limiting         │
-└─────────────────────┘       └────────────┬────────────┘
-                                           │
-                    ┌──────────────────────┼──────────────────────┐
-                    ▼                      ▼                      ▼
-        ┌──────────────────┐   ┌──────────────────┐   ┌──────────────────┐
-        │   PostgreSQL      │   │   Redis Cache    │   │   S3 Storage     │
-        │   (Primary DB)    │   │                  │   │   (Files/Images) │
-        │                  │   │  • Session store  │   │                  │
-        │  • User data     │   │  • API cache      │   │  • User uploads  │
-        │  • App data      │   │  • Job queue      │   │  • Videos        │
-        │  • Read replica  │   │  • Rate limit     │   │  • Documents     │
-        │  • Migrations    │   │    counters       │   │  • Backups       │
-        └──────────────────┘   └──────────────────┘   └──────────────────┘
-                    │
-                    ▼
-        ┌──────────────────┐
-        │  BACKGROUND JOBS │
-        │  BullMQ + Redis  │
-        │                  │
-        │  • Emails        │
-        │  • Notifications │
-        │  • Heavy tasks   │
-        │  • Scheduled jobs│
-        └──────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                         USER                                     â”‚
+â”‚                    (browser / mobile)                            â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                             â”‚
+                             â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    CLOUDFLARE (CDN + DDoS)                       â”‚
+â”‚  â€¢ Serves static files from edge (150+ locations worldwide)      â”‚
+â”‚  â€¢ Blocks DDoS attacks automatically                             â”‚
+â”‚  â€¢ SSL termination                                               â”‚
+â”‚  â€¢ Rate limiting at the edge                                     â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                             â”‚
+              â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+              â–¼                             â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”       â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚   FRONTEND          â”‚       â”‚   BACKEND API            â”‚
+â”‚   Next.js 15        â”‚       â”‚   Node.js + Fastify      â”‚
+â”‚   (Vercel)          â”‚       â”‚   (Railway)              â”‚
+â”‚                     â”‚       â”‚                          â”‚
+â”‚  â€¢ SSR for SEO      â”‚       â”‚  â€¢ REST or GraphQL       â”‚
+â”‚  â€¢ Static pages     â”‚       â”‚  â€¢ JWT authentication    â”‚
+â”‚  â€¢ Image optim.     â”‚       â”‚  â€¢ Request validation    â”‚
+â”‚  â€¢ Edge functions   â”‚       â”‚  â€¢ Rate limiting         â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜       â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                           â”‚
+                    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                    â–¼                      â–¼                      â–¼
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚   PostgreSQL      â”‚   â”‚   Redis Cache    â”‚   â”‚   S3 Storage     â”‚
+        â”‚   (Primary DB)    â”‚   â”‚                  â”‚   â”‚   (Files/Images) â”‚
+        â”‚                  â”‚   â”‚  â€¢ Session store  â”‚   â”‚                  â”‚
+        â”‚  â€¢ User data     â”‚   â”‚  â€¢ API cache      â”‚   â”‚  â€¢ User uploads  â”‚
+        â”‚  â€¢ App data      â”‚   â”‚  â€¢ Job queue      â”‚   â”‚  â€¢ Videos        â”‚
+        â”‚  â€¢ Read replica  â”‚   â”‚  â€¢ Rate limit     â”‚   â”‚  â€¢ Documents     â”‚
+        â”‚  â€¢ Migrations    â”‚   â”‚    counters       â”‚   â”‚  â€¢ Backups       â”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                    â”‚
+                    â–¼
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚  BACKGROUND JOBS â”‚
+        â”‚  BullMQ + Redis  â”‚
+        â”‚                  â”‚
+        â”‚  â€¢ Emails        â”‚
+        â”‚  â€¢ Notifications â”‚
+        â”‚  â€¢ Heavy tasks   â”‚
+        â”‚  â€¢ Scheduled jobsâ”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
----
+**EACH LAYER EXPLAINED**
 
-# EACH LAYER EXPLAINED
-
-## 1. Cloudflare — The Shield
+**1. Cloudflare â€” The Shield**
 
 **What:** Sits between the internet and your servers. Handles 100M+ requests per day for companies worldwide.
 
-**Why:** Without this, your server handles every request. With Cloudflare, 80% of requests are served from the nearest edge location — instant, and your server never sees them.
+**Why:** Without this, your server handles every request. With Cloudflare, 80% of requests are served from the nearest edge location â€” instant, and your server never sees them.
 
 **What it does at 1M users:**
 - Serves static files (JS, CSS, images) from 150+ global locations
@@ -93,9 +87,7 @@ This doc gives you the right foundation from day 1.
 
 **Cost at 1M users:** Free plan handles most of this. Pro plan ($20/month) for advanced rules.
 
----
-
-## 2. Frontend — Next.js on Vercel
+**2. Frontend â€” Next.js on Vercel**
 
 **What:** The website users see. Next.js is React with server-side rendering built in.
 
@@ -114,10 +106,10 @@ This doc gives you the right foundation from day 1.
 
 **Key patterns at scale:**
 ```
-Static pages (landing, blog):  → Statically generated at build time → instant
-Dynamic pages (dashboard):     → Server-side rendered → fresh data
-User-specific pages (profile): → Client-side render → personalized
-Heavy pages (reports):         → Incremental static regen → best of both
+Static pages (landing, blog):  â†’ Statically generated at build time â†’ instant
+Dynamic pages (dashboard):     â†’ Server-side rendered â†’ fresh data
+User-specific pages (profile): â†’ Client-side render â†’ personalized
+Heavy pages (reports):         â†’ Incremental static regen â†’ best of both
 ```
 
 **Build with Pi:**
@@ -128,9 +120,7 @@ environment variable validation with zod,
 and Vercel deployment config"
 ```
 
----
-
-## 3. Backend — Node.js + Fastify on Railway
+**3. Backend â€” Node.js + Fastify on Railway**
 
 **What:** The server that handles business logic, authentication, and database operations.
 
@@ -150,22 +140,22 @@ and Vercel deployment config"
 **API structure:**
 ```
 src/
-├── routes/
-│   ├── auth.ts          ← login, signup, refresh token
-│   ├── users.ts         ← user CRUD
-│   └── [feature].ts     ← one file per feature
-├── middleware/
-│   ├── auth.ts          ← JWT verification
-│   ├── rate-limit.ts    ← rate limiting
-│   └── validate.ts      ← request validation
-├── services/
-│   ├── auth.service.ts  ← business logic
-│   └── [feature].service.ts
-├── db/
-│   ├── schema.ts        ← database schema
-│   └── migrations/      ← migration files
-└── jobs/
-    └── [job].ts         ← background job handlers
+â”œâ”€â”€ routes/
+â”‚   â”œâ”€â”€ auth.ts          â† login, signup, refresh token
+â”‚   â”œâ”€â”€ users.ts         â† user CRUD
+â”‚   â””â”€â”€ [feature].ts     â† one file per feature
+â”œâ”€â”€ middleware/
+â”‚   â”œâ”€â”€ auth.ts          â† JWT verification
+â”‚   â”œâ”€â”€ rate-limit.ts    â† rate limiting
+â”‚   â””â”€â”€ validate.ts      â† request validation
+â”œâ”€â”€ services/
+â”‚   â”œâ”€â”€ auth.service.ts  â† business logic
+â”‚   â””â”€â”€ [feature].service.ts
+â”œâ”€â”€ db/
+â”‚   â”œâ”€â”€ schema.ts        â† database schema
+â”‚   â””â”€â”€ migrations/      â† migration files
+â””â”€â”€ jobs/
+    â””â”€â”€ [job].ts         â† background job handlers
 ```
 
 **Build with Pi:**
@@ -181,15 +171,13 @@ src/
 - Logging with Pino"
 ```
 
----
-
-## 4. Database — PostgreSQL
+**4. Database â€” PostgreSQL**
 
 **What:** The main data store. Stores everything permanently.
 
 **Why PostgreSQL over MongoDB:**
-- ACID transactions — money and critical data is safe
-- Complex queries with JOINs — much more powerful than MongoDB
+- ACID transactions â€” money and critical data is safe
+- Complex queries with JOINs â€” much more powerful than MongoDB
 - Better performance for relational data (which most apps have)
 - Read replicas for scaling reads
 - Industry standard for serious applications
@@ -209,8 +197,8 @@ deleted_at  TIMESTAMP  -- soft delete, never hard delete
 -- Columns used in JOIN conditions
 
 -- For 1M users, partition large tables:
--- messages, events, logs — partition by date
--- user_activity — partition by user_id range
+-- messages, events, logs â€” partition by date
+-- user_activity â€” partition by user_id range
 ```
 
 **Connection pooling (critical at scale):**
@@ -219,7 +207,7 @@ Without pooling: each request opens a new DB connection
                  PostgreSQL max ~100 connections
                  1000 concurrent users = server crashes
 
-With PgBouncer:  1000 concurrent users → 20 DB connections
+With PgBouncer:  1000 concurrent users â†’ 20 DB connections
                  PgBouncer manages the queue
                  No crashes, fast responses
 ```
@@ -237,9 +225,7 @@ With PgBouncer:  1000 concurrent users → 20 DB connections
 Run /skill:architecture-review on the schema before building"
 ```
 
----
-
-## 5. Redis — The Speed Layer
+**5. Redis â€” The Speed Layer**
 
 **What:** An in-memory database. Extremely fast because it stores data in RAM, not on disk.
 
@@ -247,38 +233,38 @@ Run /skill:architecture-review on the schema before building"
 
 **4 things Redis does in your app:**
 
-### 5a. API Caching
+**5a. API Caching**
 ```
-Request → Check Redis → HIT: return cached response (0.1ms)
-                     → MISS: query DB (20ms) → store in Redis → return response
+Request â†’ Check Redis â†’ HIT: return cached response (0.1ms)
+                     â†’ MISS: query DB (20ms) â†’ store in Redis â†’ return response
 
 Use for: user profiles, product lists, any data that doesn't change every second
 TTL: 5 minutes for semi-dynamic data, 1 hour for static data
 ```
 
-### 5b. Session Store
+**5b. Session Store**
 ```
-User logs in → create session in Redis with TTL
-Every request → check Redis for valid session
-User logs out → delete session from Redis instantly
+User logs in â†’ create session in Redis with TTL
+Every request â†’ check Redis for valid session
+User logs out â†’ delete session from Redis instantly
 
 Better than JWT alone because: you can invalidate sessions immediately
 ```
 
-### 5c. Rate Limiting
+**5c. Rate Limiting**
 ```
-Every request → increment Redis counter for this IP + endpoint
-                If counter > limit → reject request
+Every request â†’ increment Redis counter for this IP + endpoint
+                If counter > limit â†’ reject request
                 Counter auto-expires after 1 minute
 
-This is why rate limiting is fast — no DB query needed
+This is why rate limiting is fast â€” no DB query needed
 ```
 
-### 5d. Job Queue (BullMQ)
+**5d. Job Queue (BullMQ)**
 ```
-User action → add job to Redis queue (instant)
+User action â†’ add job to Redis queue (instant)
               return success to user immediately
-Background worker → process job from queue (emails, notifications, etc.)
+Background worker â†’ process job from queue (emails, notifications, etc.)
 
 Never make users wait for emails to send or files to process
 ```
@@ -293,9 +279,7 @@ Never make users wait for emails to send or files to process
 - Redis connection with retry logic"
 ```
 
----
-
-## 6. Background Jobs — BullMQ
+**6. Background Jobs â€” BullMQ**
 
 **What:** A job queue that processes tasks asynchronously (in the background).
 
@@ -325,11 +309,9 @@ Batch jobs:       send notification to 1M users (process in chunks of 1000)
 Add a Bull Dashboard at /admin/jobs for monitoring"
 ```
 
----
+**7. File Storage â€” S3 (or Cloudflare R2)**
 
-## 7. File Storage — S3 (or Cloudflare R2)
-
-**What:** Object storage for files — images, videos, documents, exports.
+**What:** Object storage for files â€” images, videos, documents, exports.
 
 **Why not store files on the server:**
 - Server disk fills up
@@ -338,7 +320,7 @@ Add a Bull Dashboard at /admin/jobs for monitoring"
 - Can't scale horizontally
 
 **Cloudflare R2 vs AWS S3:**
-- R2: no egress fees (you don't pay to download your own files) — much cheaper at scale
+- R2: no egress fees (you don't pay to download your own files) â€” much cheaper at scale
 - R2: works with S3 SDK (same code)
 - Use R2 for new projects
 
@@ -353,26 +335,24 @@ Add a Bull Dashboard at /admin/jobs for monitoring"
 - Image optimization: auto-convert to WebP, resize to max 1920px"
 ```
 
----
-
-## 8. Authentication — JWT + Refresh Tokens
+**8. Authentication â€” JWT + Refresh Tokens**
 
 **What:** Proves who the user is on every request.
 
 **The right pattern at scale:**
 ```
-Login → Server creates:
+Login â†’ Server creates:
          access_token (JWT, expires in 15 minutes)
          refresh_token (random string, stored in DB, expires in 7 days)
          
-Every request → send access_token in Authorization header
-                Server verifies JWT (no DB query needed — fast!)
+Every request â†’ send access_token in Authorization header
+                Server verifies JWT (no DB query needed â€” fast!)
                 
-Token expires → send refresh_token to /auth/refresh
+Token expires â†’ send refresh_token to /auth/refresh
                 Server checks refresh_token in DB
                 Issues new access_token
                 
-Logout → delete refresh_token from DB
+Logout â†’ delete refresh_token from DB
          access_token expires naturally after 15 minutes
          
 Security: refresh tokens rotate on every use (old one deleted, new one issued)
@@ -383,19 +363,17 @@ Security: refresh tokens rotate on every use (old one deleted, new one issued)
 - Tokens that never expire (security risk)
 - Storing tokens in localStorage if XSS is a risk (use httpOnly cookies)
 
----
-
-## 9. Monitoring Stack
+**9. Monitoring Stack**
 
 **At 1M users, you need to know about problems before users tell you.**
 
-### Sentry — Error Tracking
+**Sentry â€” Error Tracking**
 - Every unhandled error captured automatically
 - Stack trace, user context, frequency, affected users count
 - Alert when new error type appears
 - Alert when error rate spikes
 
-### Setup:
+**Setup:**
 ```
 "Integrate Sentry into the Next.js frontend and Fastify backend:
 - Capture all unhandled errors
@@ -405,26 +383,24 @@ Security: refresh tokens rotate on every use (old one deleted, new one issued)
 - Alert: Slack #incidents when error rate > 10 errors/minute"
 ```
 
-### Datadog / Better Stack — Performance Monitoring
+**Datadog / Better Stack â€” Performance Monitoring**
 - Response time per endpoint
 - Database query times
 - Redis hit rate
 - Server CPU and memory
 - Alert when response time > 500ms
 
----
-
-## 10. CI/CD — GitHub Actions
+**10. CI/CD â€” GitHub Actions**
 
 **What:** Automated pipeline that runs tests, checks, and deploys on every push.
 
 **Pipeline:**
 ```
-Push to branch → Run tests → Run lint → Security scan → Deploy to preview
+Push to branch â†’ Run tests â†’ Run lint â†’ Security scan â†’ Deploy to preview
 
-Push to main → Run tests → Run lint → Security scan 
-             → Deploy to staging → Smoke test
-             → Deploy to production → Smoke test → Notify Slack
+Push to main â†’ Run tests â†’ Run lint â†’ Security scan 
+             â†’ Deploy to staging â†’ Smoke test
+             â†’ Deploy to production â†’ Smoke test â†’ Notify Slack
 ```
 
 **Build with Pi:**
@@ -438,39 +414,35 @@ Push to main → Run tests → Run lint → Security scan
 - Notify Slack #deployments on success or failure"
 ```
 
----
+**SCALING MILESTONES**
 
-# SCALING MILESTONES
-
-## 0 → 1,000 users
+**0 â†’ 1,000 users**
 - Single server, single database
 - No Redis needed yet
 - Vercel free tier + Railway hobby plan
 - Cost: ~$10/month
 
-## 1,000 → 10,000 users
+**1,000 â†’ 10,000 users**
 - Add Redis for caching and sessions
 - Add background job queue
 - Monitor slow queries, add indexes
 - Cost: ~$50/month
 
-## 10,000 → 100,000 users
+**10,000 â†’ 100,000 users**
 - Add PostgreSQL read replica
 - Add CDN for all static assets
 - Scale Railway to multiple instances
 - Add rate limiting everywhere
 - Cost: ~$200/month
 
-## 100,000 → 1,000,000 users
+**100,000 â†’ 1,000,000 users**
 - Database connection pooling (PgBouncer)
 - Horizontal scaling (multiple API servers)
 - Partition large database tables
 - Regional deployments for lower latency
 - Cost: ~$1,000-5,000/month
 
----
-
-# THE 1M USER CHECKLIST
+**THE 1M USER CHECKLIST**
 
 Before launch, verify:
 - [ ] Load tested with 10x expected peak traffic
@@ -483,8 +455,6 @@ Before launch, verify:
 - [ ] CDN serving all static assets
 - [ ] Rate limiting on all public endpoints
 - [ ] Security audit passed
-
----
 
 *This architecture is battle-tested. Companies like Notion, Linear, and Railway started with this exact pattern.*
 *Build it right the first time.*

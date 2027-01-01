@@ -1,30 +1,26 @@
-# Pi Pro Mastery Plan — 1 Million User Scale
+﻿**Pi Pro Mastery Plan â€” 1 Million User Scale**
 **Author:** Onkar Jambhalkar | **Goal:** Build production apps that handle 1M+ users
 
----
-
-## The Hard Truth First
+**The Hard Truth First**
 
 Pi is your coding partner, not the architecture.
 The 1M user goal needs **3 things**:
-1. Pi — to build fast and correctly
-2. The right tech stack — to handle the load
-3. The right agent skills — to think like a senior engineer
+1. Pi â€” to build fast and correctly
+2. The right tech stack â€” to handle the load
+3. The right agent skills â€” to think like a senior engineer
 
 This doc covers all 3.
 
----
+**PART 1: MISSING PACKAGES â€” Install These Next**
 
-# PART 1: MISSING PACKAGES — Install These Next
-
-## Already Installed (18) ✅
+**Already Installed (18) âœ…**
 cc-safety-net, pi-web-access, pi-subagents, billion-context, pi-lens,
 context-mode, openwiki, modern-web-guidance, composio-x-pi, pi-sleep-agent,
 pi-extensible-workflows, rpiv-ask-user-question, pi-deltabox,
 pi-schedule-prompt, pi-background-tasks, pi-claude-bridge,
 @tintinweb/pi-subagents, pi-context-view
 
-## Install These Now
+**Install These Now**
 
 ```
 pi install npm:@plannotator/pi-extension
@@ -38,16 +34,16 @@ pi install npm:@juicesharp/rpiv-todo
 ```
 **Why:** A persistent task list that survives long sessions and context compression.
 Pi won't forget mid-task what it was doing.
-**Use:** Automatic — Pi maintains the list during complex tasks.
+**Use:** Automatic â€” Pi maintains the list during complex tasks.
 
 ```
 pi install npm:pi-mcp-adapter
 ```
 **Why:** If you ever use Cursor, VS Code or Claude Code alongside Pi, this imports
 all their MCP servers automatically. One setup, all tools everywhere.
-**Use:** `/mcp-adapter setup` — first time only.
+**Use:** `/mcp-adapter setup` â€” first time only.
 
-## Install From GitHub (Book Rules — Game Changer)
+**Install From GitHub (Book Rules â€” Game Changer)**
 
 These are AGENTS.md rules distilled from the greatest software engineering books ever written.
 Pi will code like someone who read all of them.
@@ -57,12 +53,12 @@ npx skills add ciembor/agent-rules-books --all
 ```
 
 What this adds to Pi's brain:
-- **Release It!** — timeouts, retries, circuit breakers, handling failures at scale
-- **Designing Data-Intensive Apps** — databases, replication, 1M user patterns
-- **Clean Architecture** — separation of concerns, testability, maintainability
-- **Domain Driven Design** — model complex business logic properly
-- **Refactoring** — improve code without breaking it
-- **Working with Legacy Code** — rescue inherited codebases
+- **Release It!** â€” timeouts, retries, circuit breakers, handling failures at scale
+- **Designing Data-Intensive Apps** â€” databases, replication, 1M user patterns
+- **Clean Architecture** â€” separation of concerns, testability, maintainability
+- **Domain Driven Design** â€” model complex business logic properly
+- **Refactoring** â€” improve code without breaking it
+- **Working with Legacy Code** â€” rescue inherited codebases
 
 Use a specific skill in Pi:
 ```
@@ -71,13 +67,11 @@ Use a specific skill in Pi:
 /skill:clean-architecture
 ```
 
----
-
-# PART 2: CUSTOM SKILLS TO BUILD YOURSELF
+**PART 2: CUSTOM SKILLS TO BUILD YOURSELF**
 
 These don't exist as packages. You build them. This is what separates a pro from everyone else.
 
-## Skill 1: pr-checklist
+**Skill 1: pr-checklist**
 
 **What:** Before every PR, Pi runs through a 20-point checklist specific to your team.
 **Create:** `.pi/skills/pr-checklist/SKILL.md`
@@ -94,7 +88,7 @@ Run this checklist on the current code changes:
 2. Are all functions under 30 lines?
 3. Is there a test for every new function?
 4. Are all tests passing?
-5. Is git diff clean — no debug logs, no console.log, no commented code?
+5. Is git diff clean â€” no debug logs, no console.log, no commented code?
 6. Are all environment variables in .env.example?
 7. Are there any hardcoded strings that should be constants?
 8. Is error handling present for every async operation?
@@ -112,9 +106,7 @@ Give an overall PASS or FAIL with a priority fix list.
 
 Use: `/skill:pr-checklist`
 
----
-
-## Skill 2: architecture-review
+**Skill 2: architecture-review**
 
 **What:** Before building anything large, Pi reviews the proposed architecture.
 **Create:** `.pi/skills/architecture-review/SKILL.md`
@@ -160,9 +152,7 @@ Output a scored report with specific recommendations.
 
 Use: `/skill:architecture-review`
 
----
-
-## Skill 3: security-audit
+**Skill 3: security-audit**
 
 **What:** Full security scan of the codebase before deployment.
 **Create:** `.pi/skills/security-audit/SKILL.md`
@@ -202,9 +192,7 @@ Output findings by severity with exact file locations and fix recommendations.
 
 Use: `/skill:security-audit`
 
----
-
-## Skill 4: performance-check
+**Skill 4: performance-check**
 
 **What:** Identifies performance bottlenecks before they hit production.
 **Create:** `.pi/skills/performance-check/SKILL.md`
@@ -250,9 +238,7 @@ Output by severity with estimated user impact at 1M users.
 
 Use: `/skill:performance-check`
 
----
-
-## Skill 5: deployment-checklist
+**Skill 5: deployment-checklist**
 
 **What:** Everything to verify before pushing to production.
 **Create:** `.pi/skills/deployment-checklist/SKILL.md`
@@ -298,13 +284,11 @@ Output PASS/FAIL for each item. Block deploy if any CRITICAL item fails.
 
 Use: `/skill:deployment-checklist`
 
----
-
-# PART 3: AGENTS TO BUILD FOR 1M USER APPS
+**PART 3: AGENTS TO BUILD FOR 1M USER APPS**
 
 These are custom Pi extensions for your specific business. Build them as your company grows.
 
-## Agent 1: Issue Triage Agent (Build this first)
+**Agent 1: Issue Triage Agent (Build this first)**
 
 **What it does:** Reads new GitHub/Linear issues, categorizes them by severity, assigns to right developer, creates a fix branch automatically.
 
@@ -317,7 +301,7 @@ creates a feature branch for P1 issues automatically,
 and posts a summary to Slack"
 ```
 
-## Agent 2: Code Quality Agent
+**Agent 2: Code Quality Agent**
 
 **What it does:** Runs on every PR automatically. Checks code quality, security, performance. Posts findings as PR comments. Blocks merge if critical issues found.
 
@@ -329,7 +313,7 @@ posts findings as inline PR comments,
 and sets PR status to failed if critical issues found"
 ```
 
-## Agent 3: Incident Response Agent
+**Agent 3: Incident Response Agent**
 
 **What it does:** When Sentry alerts fire, this agent: reads the error, finds the related code, creates a fix branch, attempts an automatic fix for known error patterns.
 
@@ -341,9 +325,9 @@ creates an incident branch, and for common errors (null pointer,
 missing auth check, SQL error) attempts an automatic fix"
 ```
 
-## Agent 4: Daily Standup Agent
+**Agent 4: Daily Standup Agent**
 
-**What it does:** Every morning, reads all activity from the last 24 hours — commits, PRs, issues, Slack — and writes a team standup summary.
+**What it does:** Every morning, reads all activity from the last 24 hours â€” commits, PRs, issues, Slack â€” and writes a team standup summary.
 
 **How to build:**
 ```
@@ -354,17 +338,15 @@ generates a standup summary per developer,
 posts to #standup Slack channel"
 ```
 
----
-
-# PART 4: THE 1 MILLION USER TECH STACK
+**PART 4: THE 1 MILLION USER TECH STACK**
 
 Pi can build this. But you need to choose the right tools.
 
-## The Stack
+**The Stack**
 
 ```
 FRONTEND          BACKEND           DATABASE          INFRASTRUCTURE
-─────────         ────────          ────────          ──────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€         â”€â”€â”€â”€â”€â”€â”€â”€          â”€â”€â”€â”€â”€â”€â”€â”€          â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 Next.js 15        Node.js           PostgreSQL        Vercel (frontend)
 TypeScript        + Fastify         + Redis cache     Railway (backend)
 Tailwind CSS      OR                + S3 storage      Cloudflare CDN
@@ -373,89 +355,83 @@ React Query       Next.js API                         GitHub Actions CI
                                                       Datadog (monitoring)
 ```
 
-## Why This Stack Handles 1M Users
+**Why This Stack Handles 1M Users**
 
 | Challenge | Solution |
 |---|---|
-| Too many DB reads | Redis cache — serve from memory, not DB |
+| Too many DB reads | Redis cache â€” serve from memory, not DB |
 | Slow API responses | Fastify (2x faster than Express) |
 | Frontend too slow | Next.js SSR + Cloudflare CDN edge |
 | Database overload | PostgreSQL read replicas |
 | Files and images | S3 with CDN (never serve from server) |
-| Auth at scale | JWT (stateless — no session store needed) |
+| Auth at scale | JWT (stateless â€” no session store needed) |
 | Background jobs | Queue system (BullMQ + Redis) |
-| Monitoring | Datadog + Sentry — know before users tell you |
+| Monitoring | Datadog + Sentry â€” know before users tell you |
 
----
+**PART 5: INDUSTRY-SPECIFIC CONSIDERATIONS**
 
-# PART 5: INDUSTRY-SPECIFIC CONSIDERATIONS
-
-## EdTech (like Anirey Academy)
+**EdTech (like Anirey Academy)**
 
 Critical at 1M users:
-- Video streaming: use Cloudflare Stream or Mux — never self-host video
+- Video streaming: use Cloudflare Stream or Mux â€” never self-host video
 - Progress tracking: design schema for millions of student records from day 1
 - Real-time updates: WebSockets for live classes, quiz timers
 - Offline support: Service Worker for poor connectivity areas
-- Payment: Razorpay (India) — handle failed payments gracefully
+- Payment: Razorpay (India) â€” handle failed payments gracefully
 - Compliance: DPDP Act (India) for student data privacy
 
 Pi skills to build:
-- `/skill:video-upload-workflow` — handles upload, transcoding, thumbnail
-- `/skill:student-progress-schema` — proper DB design for learning data
-- `/skill:quiz-engine` — real-time quiz with anti-cheat measures
+- `/skill:video-upload-workflow` â€” handles upload, transcoding, thumbnail
+- `/skill:student-progress-schema` â€” proper DB design for learning data
+- `/skill:quiz-engine` â€” real-time quiz with anti-cheat measures
 
-## Fintech
+**Fintech**
 
 Critical at scale:
-- Double-entry bookkeeping — every transaction has debit + credit
-- Idempotency keys — prevent duplicate payments
-- Audit logs — every money movement logged forever
+- Double-entry bookkeeping â€” every transaction has debit + credit
+- Idempotency keys â€” prevent duplicate payments
+- Audit logs â€” every money movement logged forever
 - Compliance: PCI-DSS for cards, RBI guidelines for India
-- Never async a payment — synchronous confirmation only
+- Never async a payment â€” synchronous confirmation only
 
-## Ecommerce
+**Ecommerce**
 
 Critical at scale:
-- Inventory locking — prevent overselling with DB-level locks
-- Cart abandonment — Redis TTL for cart sessions
-- Search: Elasticsearch or Algolia — don't use SQL LIKE for search
+- Inventory locking â€” prevent overselling with DB-level locks
+- Cart abandonment â€” Redis TTL for cart sessions
+- Search: Elasticsearch or Algolia â€” don't use SQL LIKE for search
 - Images: automatic WebP conversion, multiple sizes
 
----
+**PART 6: THE ROADMAP â€” What to Build in What Order**
 
-# PART 6: THE ROADMAP — What to Build in What Order
-
-## Month 1: Foundation
+**Month 1: Foundation**
 - [ ] Install all missing packages (plannotator, rpiv-todo, book rules)
 - [ ] Build 5 custom skills (pr-checklist, architecture-review, security-audit, performance-check, deployment-checklist)
 - [ ] Set up AGENTS.md in every real project
 - [ ] Build first full-stack project with Pi (real feature, not a demo)
 
-## Month 2: Real Project
+**Month 2: Real Project**
 - [ ] Pick one real business problem to solve
 - [ ] Architecture review with Pi before writing a line
 - [ ] Build with Next.js + PostgreSQL + Redis stack
 - [ ] Proper CI/CD with GitHub Actions
 - [ ] Sentry + basic monitoring
 
-## Month 3: Scale Preparation
+**Month 3: Scale Preparation**
 - [ ] Load test with k6 or Artillery before launch
 - [ ] Add Redis caching to hot endpoints
 - [ ] Set up read replica for database
 - [ ] Build Issue Triage Agent
 - [ ] Build Code Quality Agent for PRs
 
-## Month 4+: Production
+**Month 4+: Production**
 - [ ] Launch with real users
 - [ ] Monitor, fix, iterate with Pi
 - [ ] Build Incident Response Agent
 - [ ] Add Daily Standup Agent
 - [ ] Start contributing your own Pi packages
 
----
-
-# THE SUMMARY
+**THE SUMMARY**
 
 ```
 RIGHT NOW (this week):
@@ -477,4 +453,4 @@ THIS YEAR:
   Reach 1M users
 ```
 
-The tools are ready. The plan is ready. Build something real. 🚀
+The tools are ready. The plan is ready. Build something real. ðŸš€

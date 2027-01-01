@@ -1,260 +1,264 @@
-﻿**My Pi Setup Journey**
-**Author:** Onkar Jambhalkar  
-**Date:** January 1, 2027  
-**Goal:** Go from zero to pro with Pi AI coding agent in one day
+﻿My Pi Setup Journey
+Author: Onkar Jambhalkar
+Date: January 1, 2027
+Goal: Go from zero to pro with Pi AI coding agent in one day
 
-**What is Pi?**
 
-Pi is an open-source AI coding agent built by Earendil Works. You talk to it in plain English, and it reads your files, writes code, runs commands, and connects to external services â€” all from your terminal. Think of it as a senior developer sitting next to you 24/7.
+What is Pi?
 
-**The Journey â€” Step by Step**
+Pi is an open-source AI coding agent built by Earendil Works. You talk to it in plain English and it reads your files, writes code, runs commands, and connects to external services, all from your terminal. Think of it as a senior developer sitting next to you 24 hours a day.
 
-```
-INSTALL â†’ LOGIN â†’ FIRST APP â†’ GITHUB â†’ AGENTS.md â†’ PACKAGES â†’ MCP â†’ SKILLS â†’ PRO
-```
 
-**Phase 1: Installation**
+The Journey Overview
 
-**What I did:**
+Install, then login, then build the first app, then push to GitHub, then set up AGENTS.md, then install packages, then connect MCP tools, then build custom skills, then reach pro level.
+
+
+Phase 1: Installation
+
+What I did:
 Downloaded Pi using a PowerShell command on Windows 11.
 
-```powershell
-irm https://pi.dev/install.ps1 | iex
-```
+    irm https://pi.dev/install.ps1 | iex
 
-**Problem I hit:**
+Problem I hit:
 Pi was not recognized in the VS Code terminal even after install.
 
-**Why it happened:**
+Why it happened:
 The terminal was opened before Pi was installed, so it had the old PATH without Pi's folder.
 
-**Fix:**
-```powershell
-$env:Path += ";$HOME\.pi\agent\bin"
-pi --version
-```
+Fix:
+    $env:Path += ";$HOME\.pi\agent\bin"
+    pi --version
 
-**Permanent fix:** Close VS Code completely and reopen it.
+Permanent fix: Close VS Code completely and reopen it.
 
-**Result:** Pi v1.12.0 running âœ…
+Result: Pi v1.12.0 running successfully.
 
-**Phase 2: Login and Model Selection**
 
-**Flow:**
-```
-pi â†’ /login â†’ Select provider â†’ /model â†’ Select model
-```
+Phase 2: Login and Model Selection
 
-**Providers I tried:**
-- Google Gemini (free tier) â€” worked but got 503 errors under high demand
-- Switched to Claude Opus â€” much more stable and powerful
+Flow: Open pi, then type /login, select provider, then type /model, select model.
 
-**Model selection tip:**
-Always check `/model` list and pick the most capable stable model available.
+Providers I tried:
+Google Gemini free tier worked but gave 503 errors under high demand.
+Switched to Claude Opus which is much more stable and powerful.
 
-**Result:** Claude Opus connected âœ…
+Model selection tip:
+Always check /model list and pick the most capable stable model available.
 
-**Phase 3: First App â€” To-Do App**
+Result: Claude Opus connected successfully.
 
-**What I asked Pi:**
-```
+
+Phase 3: First App - To-Do App
+
+What I asked Pi:
 Make a simple to-do app in one index.html file
-```
 
-**What Pi built in under 2 minutes:**
-- Add and delete tasks
-- Check off tasks with strike-through
-- Filter by All / Active / Completed
-- Clear completed tasks
-- Auto-save to localStorage
-- Dark UI â€” zero external dependencies
+What Pi built in under 2 minutes:
+Add and delete tasks.
+Check off tasks with strike-through styling.
+Filter by All, Active, and Completed.
+Clear completed tasks button.
+Auto-save to localStorage so data persists.
+Dark UI with zero external dependencies.
 
-**Result:** `index.html` working in browser âœ…
+Result: index.html working in the browser.
 
-**Phase 4: GitHub Push**
 
-**Flow:**
-```
-Create GitHub repo â†’ git init â†’ git add â†’ commit â†’ push
-```
+Phase 4: GitHub Push
 
-**Commands used:**
-```powershell
-git init
-git add .
-git commit -m "feat: to-do app and Pi setup guide"
-git branch -M main
-git remote add origin https://github.com/onkarjambhalkar/pi-roam.git
-git push -u origin main
-```
+Flow: Create GitHub repo, git init, git add, commit, push.
 
-**Live repo:** https://github.com/onkarjambhalkar/pi-roam
+Commands used:
+    git init
+    git add .
+    git commit -m "feat: to-do app and Pi setup guide"
+    git branch -M main
+    git remote add origin https://github.com/onkarjambhalkar/pi-roam.git
+    git push -u origin main
 
-**Result:** Code live on GitHub âœ…
+Live repo: https://github.com/onkarjambhalkar/pi-roam
 
-**Phase 5: AGENTS.md â€” Master Rules**
+Result: Code live on GitHub.
 
-**What is AGENTS.md?**
-A file that Pi reads automatically in every project. It sets the rules for how Pi should think, code, and behave â€” like giving a new developer a company handbook on day one.
 
-**What my AGENTS.md covers:**
+Phase 5: AGENTS.md - Master Rules
 
-```
-AGENTS.md
-â”œâ”€â”€ Identity â€” think like a senior developer
-â”œâ”€â”€ Project Map â€” read before touching anything
-â”œâ”€â”€ Before Every Task â€” plan first, code second
-â”œâ”€â”€ Code Rules â€” clean, commented, single-purpose
-â”œâ”€â”€ Git Rules â€” branches, commits, no secrets
-â”œâ”€â”€ Security Rules â€” env vars, sanitize inputs
-â”œâ”€â”€ Testing Rules â€” write tests, run before commit
-â”œâ”€â”€ Workflow â€” feature / bugfix / refactor flows
-â”œâ”€â”€ Never Do â€” rm -rf, hardcoded secrets, skip tests
-â”œâ”€â”€ Always Do â€” env vars, error handling, mobile-first
-â”œâ”€â”€ Architecture â€” separate concerns, service layer
-â”œâ”€â”€ Dependencies â€” minimal, no vulnerabilities
-â”œâ”€â”€ Code Review Checklist â€” 7-point PR checklist
-â”œâ”€â”€ Stack Defaults â€” React, Node, Postgres, Vercel
-â”œâ”€â”€ Multi-Agent Rules â€” parallel agents, worktrees
-â””â”€â”€ Documentation â€” README, API docs, .env.example
-```
+What is AGENTS.md?
+A file that Pi reads automatically in every project. It sets the rules for how Pi should think, code, and behave, like giving a new developer a company handbook on day one.
 
-**Result:** Pi now codes like a company developer âœ…
+What my AGENTS.md covers:
+Identity: think like a senior developer.
+Project Map: read before touching anything.
+Before Every Task: plan first, code second.
+Code Rules: clean, commented, single-purpose functions.
+Git Rules: branches, commits, no secrets.
+Security Rules: env vars, sanitize inputs.
+Testing Rules: write tests, run before commit.
+Workflow: feature, bugfix, and refactor flows.
+Never Do list: rm -rf, hardcoded secrets, skip tests.
+Always Do list: env vars, error handling, mobile-first.
+Architecture: separate concerns, service layer pattern.
+Dependencies: minimal, no vulnerabilities.
+Code Review Checklist: 7-point PR checklist.
+Stack Defaults: React, Node, Postgres, Vercel.
+Multi-Agent Rules: parallel agents, git worktrees.
+Documentation: README, API docs, .env.example.
 
-**Phase 6: Pi Packages**
+Result: Pi now codes like a company developer.
 
-**What are packages?**
-Extensions that give Pi new superpowers. Install once, they work forever.
 
-**What I installed:**
+Phase 6: Pi Packages
 
-| Package | What it does |
-|---|---|
-| `cc-safety-net` | Blocks dangerous commands like `rm -rf` accidentally |
-| `pi-web-access` | Pi can search the web, fetch URLs, clone GitHub repos |
-| `pi-subagents` | Spawn multiple agents working in parallel on one task |
+What are packages?
+Extensions that give Pi new superpowers. Install once and they work forever.
 
-**Install command:**
-```
-pi install npm:package-name
-```
+What I installed:
 
-**Result:** Pi is now safe, web-connected, and multi-agent capable âœ…
+cc-safety-net: Blocks dangerous commands like rm -rf from running accidentally.
+Install: pi install npm:cc-safety-net
 
-**Phase 7: MCP Connections**
+pi-web-access: Pi can search the web, fetch URLs, and clone GitHub repos.
+Install: pi install npm:pi-web-access
 
-**What is MCP?**
-Model Context Protocol â€” a standard way to connect Pi to external tools and services. Each connection gives Pi new tools it can use during tasks.
+pi-subagents: Spawn multiple agents working in parallel on one task.
+Install: pi install npm:pi-subagents
 
-**Flow:**
-```
-pi mcp add â†’ configure â†’ pi mcp list â†’ verify connected
-```
+billion-context: Compresses conversation history so long sessions work better.
+Install: pi install npm:billion-context
 
-**Filesystem MCP**
-```powershell
-pi mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem .
-```
-**Gives Pi:** 18 tools to read, write, search, and manage files in the project folder.
+pi-lens: LSP diagnostics run in real-time as Pi writes code.
+Install: pi install npm:pi-lens
 
-**GitHub MCP**
-```powershell
-pi mcp add github --url https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_PAT"
-```
-**Gives Pi:** 47 tools to manage repos, issues, PRs, branches, and code reviews on GitHub.
+context-mode: Keeps large logs out of Pi's memory for cleaner sessions.
+Install: pi install npm:context-mode
 
-**Total tools connected: 65** ðŸ”¥
+openwiki: Automatically generates documentation for your codebase.
+Install: pi install npm:openwiki
 
-**Verify:**
-```powershell
-pi mcp list
-```
+modern-web-guidance: Keeps Pi updated on latest web best practices.
+Install: pi install npm:modern-web-guidance
 
-**Result:** Pi connected to filesystem + GitHub âœ…
+composio-x-pi: Connects Pi to 2000+ apps like Slack, GitHub, Notion, Gmail.
+Install: pi install npm:composio-x-pi
 
-**Phase 8: Custom Skills**
+pi-sleep-agent: Gives Pi memory that persists between sessions.
+Install: pi install npm:pi-sleep-agent
 
-**What are skills?**
-Reusable prompt templates stored as `.md` files. Load one and Pi follows its specialized instructions for that task type.
+pi-extensible-workflows: Build deterministic multi-agent pipelines.
+Install: pi install npm:pi-extensible-workflows
 
-**Skill I created:** `code-review.md`
-- Reviews code for bugs, security issues, performance problems
-- Gives a score out of 10
-- Provides specific fixes
+pi-background-tasks: Run long tasks in background while Pi works on other things.
+Install: pi install npm:pi-background-tasks
 
-**Use it:**
-```
-/skill:code-review
-```
+pi-claude-bridge: Use Claude as a model provider inside Pi sessions.
+Install: pi install npm:pi-claude-bridge
 
-**Location:** `.pi/skills/code-review.md`
+pi-context-view: Shows exactly what is in Pi's memory and context window.
+Install: pi install npm:pi-context-view
 
-**Result:** Pi can now do structured code reviews on demand âœ…
+plannotator: Shows Pi's plan in browser before it starts coding, you can comment.
+Install: pi install npm:@plannotator/pi-extension
 
-**Full Architecture â€” What Pi Can Do Now**
+Result: 17 packages installed, Pi is now a complete professional development environment.
 
-```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    PI AGENT                         â”‚
-â”‚                  Claude Opus                        â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  RULES         â”‚  PACKAGES      â”‚  SKILLS           â”‚
-â”‚  AGENTS.md     â”‚  cc-safety-net â”‚  code-review      â”‚
-â”‚  (company      â”‚  pi-web-access â”‚  (custom)         â”‚
-â”‚   standards)   â”‚  pi-subagents  â”‚                   â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  MCP CONNECTIONS (65 tools)                         â”‚
-â”‚  ðŸ“ Filesystem (18) â”‚ ðŸ™ GitHub (47)               â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  CAPABILITIES                                       â”‚
-â”‚  âœ… Read/Write files    âœ… Web search               â”‚
-â”‚  âœ… Git operations      âœ… GitHub PRs/Issues        â”‚
-â”‚  âœ… Multi-agent tasks   âœ… Code review              â”‚
-â”‚  âœ… Safe commands       âœ… Session resume           â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-```
 
-**What's Next**
+Phase 7: MCP Connections
 
-| Step | Task |
-|---|---|
-| 9 | Build a real full-stack project using all tools |
-| 10 | Multi-agent workflow â€” 2 agents working together |
-| 11 | Pi Roam â€” multiplayer agent platform (alpha) |
-| 12 | CI/CD â€” GitHub Actions with Pi |
+What is MCP?
+Model Context Protocol. A standard way to connect Pi to external tools and services.
 
-**Key Commands Cheatsheet**
+Filesystem MCP - 18 tools:
+    pi mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem .
 
-```bash
-# Start Pi
-pi
+Gives Pi the ability to read, write, search, and manage files in the project folder.
 
-# Continue last session  
-pi -c
+GitHub MCP - 47 tools:
+    pi mcp add github --url https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_TOKEN"
 
-# Inside Pi
-/login          â†’ connect a model provider
-/model          â†’ switch model
-/new            â†’ fresh chat
-/resume         â†’ open old session
-/compact        â†’ shorten long chat
-/skill:name     â†’ load a skill
-/mcp            â†’ view MCP servers
-Escape          â†’ stop Pi
-!git diff       â†’ run command + show Pi
+Gives Pi the ability to manage repos, issues, pull requests, and branches on GitHub.
 
-# Outside Pi (PowerShell)
-pi mcp list           â†’ show connected servers
-pi mcp add ...        â†’ add new server
-pi install npm:pkg    â†’ install package
-pi --version          â†’ check version
-```
+Total tools connected: 65
 
-**Lessons Learned**
+Result: Pi connected to filesystem and GitHub with 65 tools available.
 
-1. Always start Pi in a separate practice folder â€” not in a real project
-2. AGENTS.md is the most powerful feature â€” set it up first in every project
-3. Free model tiers hit rate limits fast â€” have a backup provider ready
-4. MCP connections multiply what Pi can do â€” connect everything you use daily
-5. Skills save time on repeated tasks â€” build your library over time
-6. Git diff before every commit â€” Pi moves fast, always review what changed
+
+Phase 8: Custom Skills
+
+What are skills?
+Reusable instruction files stored as Markdown. Load one and Pi follows specialized instructions for that task.
+
+Skills I created:
+
+pr-checklist: 20-point PR check before opening any pull request.
+Use: /skill:pr-checklist
+
+architecture-review: Review proposed architecture for scale, security, and reliability.
+Use: /skill:architecture-review
+
+security-audit: Full security scan before any production deployment.
+Use: /skill:security-audit
+
+performance-check: Find bottlenecks that would fail at 1 million users.
+Use: /skill:performance-check
+
+deployment-checklist: Complete pre-deployment verification for production releases.
+Use: /skill:deployment-checklist
+
+Result: Pi can now do structured professional reviews on demand.
+
+
+What Pi Can Do Now
+
+Pi has the following capabilities installed:
+Read and write project files through filesystem MCP (18 tools).
+Manage GitHub repos, issues, and PRs through GitHub MCP (47 tools).
+Search the web and fetch URLs through pi-web-access.
+Run parallel tasks through pi-subagents.
+Maintain memory between sessions through pi-sleep-agent.
+Block dangerous commands through cc-safety-net.
+Review code for bugs, security, and performance through custom skills.
+Connect to 2000+ external apps through composio-x-pi.
+Run long background tasks through pi-background-tasks.
+Show its plan before acting through plannotator.
+
+
+What Is Next
+
+Step 9: Build a real full-stack project using all tools.
+Step 10: Multi-agent workflow with 2 agents working together.
+Step 11: Pi Roam multiplayer agent platform.
+Step 12: CI/CD with GitHub Actions.
+
+
+Key Commands Cheatsheet
+
+Starting Pi:
+    pi
+    pi -c   (continue last session)
+
+Inside Pi:
+    /login         connect a model provider
+    /model         switch model
+    /new           fresh chat
+    /resume        open old session
+    /compact       shorten long chat
+    /skill:name    load a skill
+    /mcp           view MCP servers
+
+Outside Pi (PowerShell):
+    pi mcp list           show connected servers
+    pi mcp add ...        add new server
+    pi install npm:pkg    install package
+    pi --version          check version
+
+
+Lessons Learned
+
+Always start Pi in a separate practice folder, not in a real project.
+AGENTS.md is the most powerful feature, set it up first in every project.
+Free model tiers hit rate limits fast, always have a backup provider ready.
+MCP connections multiply what Pi can do, connect everything you use daily.
+Skills save time on repeated tasks, build your own library over time.
+Run git diff before every commit because Pi moves fast and you need to review.
